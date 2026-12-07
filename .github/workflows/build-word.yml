@@ -1,0 +1,36 @@
+name: Build Word review copy
+
+on:
+  push:
+    paths:
+      - "**.tex"
+      - "**.bib"
+      - "template.docx"
+      - "style.csl"
+  workflow_dispatch:   # lets you run it manually from the Actions tab
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pandoc/actions/setup@v1
+        with:
+          version: 3.1.3
+
+      - name: Convert to Word
+        run: |
+          pandoc main.tex \
+            --citeproc \
+            --bibliography=lit_review.bib \
+            --csl=style.csl \
+            --resource-path=. \
+            --reference-doc=template.docx \
+            -o review.docx
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-docx
+          path: review.docx
+          retention-days: 30
