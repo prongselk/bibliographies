@@ -3,15 +3,15 @@ name: Build Word review copy
 on:
   push:
     paths:
-      - "**.tex"
-      - "**.bib"
-      - "template.docx"
-      - "style.csl"
-  workflow_dispatch:   # lets you run it manually from the Actions tab
+      - "overleaf_project/**"
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: overleaf_project
     steps:
       - uses: actions/checkout@v4
 
@@ -32,5 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: review-docx
-          path: review.docx
+          path: overleaf_project/review.docx
           retention-days: 30
