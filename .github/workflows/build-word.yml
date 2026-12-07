@@ -24,7 +24,6 @@ jobs:
           pandoc main.tex \
             --citeproc \
             --bibliography=lit_review.bib \
-            --csl=style.csl \
             --resource-path=. \
             --reference-doc=template.docx \
             -o review.docx
